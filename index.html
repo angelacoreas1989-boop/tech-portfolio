@@ -16,6 +16,77 @@
   <title>Angela Coreas | Software Engineering & UX Portfolio</title>
 
   <link rel="stylesheet" href="style.css?v=120" />
+  <style>
+    /* Liquid Chrome */
+    :root {
+      --liquid-chrome: conic-gradient(from 12deg, #290714 0%, #e1116d 9%,
+        #ff9ac5 13%, #fff1fa 16%, #fb4598 19%, #62082f 24%, #170612 30%,
+        #d0136b 38%, #ff8dbd 43%, #fff4fa 46%, #b81359 49%, #2b071c 58%,
+        #f52788 68%, #ffd0e8 73%, #fff2fa 75%, #f6539d 78%, #65062d 85%, #290714 100%);
+    }
+    body { background: #0a0609; }
+    main { isolation: isolate; }
+    .hero, .projects-section, .contact-section {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: radial-gradient(ellipse at center, #170a12, #090609 74%);
+    }
+    .hero::before, .hero::after, .projects-section::before, .projects-section::after,
+    .contact-section::before, .contact-section::after {
+      position: absolute;
+      z-index: -1;
+      box-sizing: border-box;
+      width: clamp(22rem, 61vw, 67rem);
+      aspect-ratio: 1.28;
+      border-radius: 58% 42% 62% 38% / 44% 56% 44% 56%;
+      padding: clamp(22px, 5vw, 74px);
+      background: var(--liquid-chrome);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      content: '';
+      pointer-events: none;
+    }
+    .hero::before { inset: auto auto -44% -30%; transform: rotate(-38deg); }
+    .hero::after { inset: -45% -30% auto auto; transform: rotate(145deg); }
+    .projects-section::before { inset: 4% auto auto -49%; transform: rotate(-25deg); }
+    .projects-section::after { inset: auto -48% 4% auto; transform: rotate(145deg); }
+    .project-card { background: linear-gradient(145deg, #24111d, #120b10 74%); }
+    .credential-card {
+      border-color: #aa477a;
+      background: linear-gradient(130deg, #361326, #190d16 62%);
+    }
+    .credential-card a { color: var(--light-pink); }
+    .contact-section {
+      max-width: min(1360px, calc(100% - 2rem));
+      margin-block: 1rem clamp(2rem, 5vw, 4rem);
+      padding-block: clamp(3.75rem, 8vw, 7rem);
+      border: 1px solid #692843;
+      border-radius: clamp(1rem, 3vw, 2.5rem);
+    }
+    .contact-section::before { inset: auto auto -105% -44%; transform: rotate(-27deg); }
+    .contact-section::after { inset: auto -43% -100% auto; transform: rotate(142deg); }
+    .contact-section .section-heading { max-width: 58rem; }
+    .contact-section h2 {
+      color: var(--light-pink);
+      font-size: clamp(2.5rem, 1.45rem + 4.7vw, 5.25rem);
+    }
+    .contact-content {
+      position: relative;
+      text-align: center;
+      font-size: clamp(1.05rem, .95rem + .45vw, 1.25rem);
+      line-height: 1.7;
+      background: #140b12;
+    }
+    @media (max-width: 640px) {
+      .hero::before { bottom: -47%; left: -56%; }
+      .hero::after { top: -45%; right: -57%; }
+      .projects-section::before { left: -69%; }
+      .projects-section::after { right: -69%; }
+      .contact-section::before { bottom: -42%; left: -77%; }
+      .contact-section::after { bottom: -43%; right: -77%; }
+    }
+  </style>
 </head>
 
 <body>
@@ -115,40 +186,25 @@
       </div>
 
       <div class="about-content">
-
-        <p>
-          Hi, I’m Angela — a Software Engineering student at Western
-          Governors University with a professional background in
-          multifamily operations, customer experience, property technology,
-          and workflow problem-solving.
-        </p>
-
-        <p>
-          My experience has taught me that good technology needs to do
-          more than simply work. It should help people understand what is
-          happening, know what to do next, and recover easily when
-          something goes wrong.
-        </p>
-
-        <p>
-          That perspective shapes the projects I build. I’m especially
-          interested in user experience, front-end development, business
-          systems, AI-assisted workflows, process improvement, and
-          technology that makes complicated tasks feel simpler.
-        </p>
-
-        <p>
-          I’m currently growing my skills in software development,
-          databases, UX/UI design, APIs, and human-centered technology
-          while building projects that connect what I’m learning with
-          real-world problems.
-        </p>
-
+        <p>I’m Angela, a Software Engineering student at Western Governors University with over 10 years of experience in multifamily operations and customer service. In my current role, I use property management software and AI-assisted tools to support leasing teams, review applications, and help applicants understand their next steps.</p>
+        <p>That experience shapes the projects I build. I’m interested in how software can make everyday work easier, especially when people need to find information quickly, make a decision, or figure out what went wrong. My projects explore those ideas through front-end development, user experience, and workflow design.</p>
+        <p>Outside of work and school, I love learning, exploring new cultures, and trying different cuisines. I’m currently learning Portuguese and Italian, and I built interactive study tools for both languages to help me practice.</p>
       </div>
 
 
       <!-- QUICK FACTS -->
       <div class="quick-facts">
+        <article class="fact-card credential-card" id="award">
+          <div class="fact-icon" aria-hidden="true">🏆</div>
+          <h3>WGU Excellence Award</h3>
+          <p>Front-End Web Development · Discovering Georgia</p>
+          <a href="assets/georgia-tourism-preview.png" target="_blank" rel="noopener noreferrer">View Project Screenshot</a>
+        </article>
+        <article class="fact-card credential-card" id="education">
+          <div class="fact-icon" aria-hidden="true">🎓</div>
+          <h3>Education</h3>
+          <p>Western Governors University<br>B.S. Software Engineering<br>Expected graduation June 2028</p>
+        </article>
 
         <article class="fact-card">
           <div class="fact-icon" aria-hidden="true">🎓</div>
@@ -562,48 +618,6 @@
     <!-- =========================
          WGU AWARD
     ========================== -->
-    <section class="section award-section">
-
-      <div class="section-heading">
-        <p class="section-kicker">ACADEMIC RECOGNITION</p>
-        <h2>✦ WGU Excellence Award ✦</h2>
-      </div>
-
-      <div class="award-card">
-
-        <div class="award-icon" aria-hidden="true">
-          🏆
-        </div>
-
-        <div>
-
-          <h3>
-            Front-End Web Development
-          </h3>
-
-          <p>
-            Selected by WGU Evaluation faculty for the exceptional quality
-            of my Discovering Georgia project.
-          </p>
-
-          <p>
-            The evaluator recognized the project’s layouts as clean,
-            readable, organized, and visually effective.
-          </p>
-
-          <a
-            href="assets/georgia-tourism-preview.png"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View Project Screenshot
-          </a>
-
-        </div>
-
-      </div>
-
-    </section>
 
 
     <!-- =========================
@@ -702,32 +716,6 @@
 
 
 
-    <!-- =========================
-         EDUCATION
-    ========================== -->
-    <section class="section education-section">
-
-      <div class="section-heading">
-        <h2>✦ Education ✦</h2>
-      </div>
-
-      <div class="education-card">
-
-        <h3>
-          Western Governors University
-        </h3>
-
-        <p>
-          Bachelor of Science in Software Engineering
-        </p>
-
-        <p>
-          Expected Graduation: June 2028
-        </p>
-
-      </div>
-
-    </section>
 
 
     <!-- =========================
@@ -744,25 +732,8 @@
       </div>
 
       <div class="contact-content">
-
-        <p>
-          I’m interested in opportunities where I can combine my
-          professional experience with technology, user experience,
-          systems, and problem-solving.
-        </p>
-
-        <p>
-          I’m especially interested in UX, product, business systems,
-          property technology, front-end development, application support,
-          process improvement, and other human-centered technology roles.
-        </p>
-
-        <p>
-          I’m also seeking Summer 2027 internship opportunities as I
-          continue my Software Engineering degree.
-        </p>
-
-
+        <p>I’m open to <strong>analyst roles</strong> in business systems, application support, technology services, and operations. I’m also interested in UX and front-end development opportunities, including Summer 2027 internships.</p>
+        <p>I enjoy figuring out where a process breaks down, making information easier to find, and helping people get more out of the systems they use every day. If that sounds like work your team is doing, I’d love to connect.</p>
         <div class="contact-links">
 
           <a
