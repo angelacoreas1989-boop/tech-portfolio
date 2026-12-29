@@ -42,6 +42,8 @@
       background: linear-gradient(130deg, #361326, #190d16 62%);
     }
     .credential-card a { color: var(--light-pink); }
+    .education-degrees { display: grid; gap: .7rem; list-style: none; color: var(--muted); }
+    .education-degrees strong { color: var(--text); }
     .email-address {
       display: flex;
       flex-wrap: wrap;
@@ -194,15 +196,10 @@
         <article class="fact-card credential-card" id="education">
           <div class="fact-icon" aria-hidden="true">🎓</div>
           <h3>Education</h3>
-          <p>Western Governors University<br>B.S. Software Engineering<br>Expected graduation June 2028</p>
-        </article>
-
-        <article class="fact-card">
-          <div class="fact-icon" aria-hidden="true">🎓</div>
-          <h3>Software Engineering</h3>
-          <p>
-            B.S. Software Engineering student at Western Governors University
-          </p>
+          <ul class="education-degrees">
+            <li><strong>B.S. in Software Engineering</strong><br>Western Governors University · Expected June 2028</li>
+            <li><strong>Associate degree in Criminal Justice</strong><br>Gwinnett Technical College</li>
+          </ul>
         </article>
 
 
@@ -729,7 +726,7 @@
 
           <a
             class="button primary-button"
-            href="mailto:acorea3@wgu.edu"
+            href="mailto:ostorga.angelac@gmail.com"
           >
             Email Me
           </a>
