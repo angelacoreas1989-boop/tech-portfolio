@@ -624,24 +624,34 @@ body * { font-family: inherit; }
   padding: clamp(5rem, 11vw, 9rem) 1.25rem;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
-  background: radial-gradient(ellipse at 50% 35%, #381024, transparent 62%), #10080e;
+  background: radial-gradient(ellipse at 50% 40%, #211017 0%, transparent 59%),
+    radial-gradient(ellipse at 0% 100%, #591530, transparent 42%),
+    radial-gradient(ellipse at 100% 0%, #5c1534, transparent 40%), #090609;
 }
 
-/* A pair of reflective pink arcs frames the hero copy. */
+/* Wide metallic ribbons frame the copy with polished pink highlights. */
 .hero::before, .hero::after {
   position: absolute;
   z-index: -1;
-  width: clamp(24rem, 58vw, 65rem);
-  aspect-ratio: 1.55;
+  box-sizing: border-box;
+  width: clamp(23rem, 65vw, 73rem);
+  aspect-ratio: 1.45;
   border-radius: 50%;
-  padding: clamp(8px, 2vw, 25px);
-  background: conic-gradient(from 35deg, #711333, #ec4f94, #ffe3ef, #8b2047, #290c1c, #f57db5, #ffe1ef, #711333);
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  padding: clamp(26px, 5.4vw, 84px);
+  background: linear-gradient(163deg,
+    #160711 8%, #5d1233 21%, #ed569b 32%, #ffcee4 38%,
+    #fff4fa 41%, #ff91bd 44%, #bf316a 47%, #3a0a25 52%,
+    #e34b8d 60%, #ffe0ee 67%, #ff83b6 70%, #7e224c 80%, #1b0914 94%);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
   content: '';
   pointer-events: none;
 }
-.hero::before { inset: auto auto -60% -29%; transform: rotate(-31deg); }
-.hero::after { inset: -57% -30% auto auto; transform: rotate(-27deg); }
+.hero::before { inset: auto auto -50% -28%; transform: rotate(-34deg); }
+.hero::after {
+  inset: -52% -29% auto auto;
+  transform: rotate(146deg);
+}
 .hero-content { width: min(100%, 48rem); }
 .hero .eyebrow, .section-kicker {
   color: var(--hot-pink);
@@ -743,8 +753,8 @@ body * { font-family: inherit; }
 @media (max-width: 640px) {
   .site-header .navbar { flex-direction: column; align-items: flex-start; }
   .nav-links { gap: .35rem .85rem; font-size: .85rem; }
-  .hero::before { bottom: -48%; }
-  .hero::after { top: -46%; }
+  .hero::before { bottom: -36%; left: -61%; }
+  .hero::after { top: -37%; right: -62%; }
   .section { scroll-margin-top: 7rem; }
   .projects-grid { grid-template-columns: 1fr; }
 }
