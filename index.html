@@ -17,46 +17,43 @@
 
   <link rel="stylesheet" href="style.css?v=120" />
   <style>
-    /* Liquid Chrome */
-    :root {
-      --liquid-chrome: conic-gradient(from 12deg, #290714 0%, #e1116d 9%,
-        #ff9ac5 13%, #fff1fa 16%, #fb4598 19%, #62082f 24%, #170612 30%,
-        #d0136b 38%, #ff8dbd 43%, #fff4fa 46%, #b81359 49%, #2b071c 58%,
-        #f52788 68%, #ffd0e8 73%, #fff2fa 75%, #f6539d 78%, #65062d 85%, #290714 100%);
-    }
-    body { background: #0a0609; }
-    main { isolation: isolate; }
-    .hero, .projects-section, .contact-section {
-      position: relative;
+    /* Liquid Chrome artwork frames the content from hero to contact. */
+    body { background: #080609; }
+    main {
       isolation: isolate;
-      overflow: hidden;
-      background: radial-gradient(ellipse at center, #170a12, #090609 74%);
+      position: relative;
     }
-    .hero::before, .hero::after, .projects-section::before, .projects-section::after,
-    .contact-section::before, .contact-section::after {
+    main::before {
       position: absolute;
       z-index: -1;
-      box-sizing: border-box;
-      width: clamp(22rem, 61vw, 67rem);
-      aspect-ratio: 1.28;
-      border-radius: 58% 42% 62% 38% / 44% 56% 44% 56%;
-      padding: clamp(22px, 5vw, 74px);
-      background: var(--liquid-chrome);
-      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      mask-composite: exclude;
-      content: '';
+      inset: 0;
+      background: #080609 url('assets/liquid-chrome.webp') center top / 100% auto repeat-y;
       pointer-events: none;
+      content: '';
     }
-    .hero::before { inset: auto auto -44% -30%; transform: rotate(-38deg); }
-    .hero::after { inset: -45% -30% auto auto; transform: rotate(145deg); }
-    .projects-section::before { inset: 4% auto auto -49%; transform: rotate(-25deg); }
-    .projects-section::after { inset: auto -48% 4% auto; transform: rotate(145deg); }
+    .hero, .projects-section, .contact-section { background: transparent; }
+    .hero::before, .hero::after,
+    .projects-section::before, .projects-section::after { content: none; }
+    .section-heading, .about-content { text-shadow: 0 2px 12px #080609, 0 0 22px #080609; }
+    .about-content { padding: 1rem; border-radius: 1rem; background: #100a0eda; }
     .project-card { background: linear-gradient(145deg, #24111d, #120b10 74%); }
     .credential-card {
       border-color: #aa477a;
       background: linear-gradient(130deg, #361326, #190d16 62%);
     }
     .credential-card a { color: var(--light-pink); }
+    .email-address {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem .75rem;
+      margin-top: 1.15rem;
+      font-size: 1rem;
+      overflow-wrap: anywhere;
+    }
+    .email-address button { background: #27101c; cursor: pointer; }
+    .email-copy-status { min-height: 1.5em; margin-top: .3rem; font-size: .9rem; }
     .contact-section {
       max-width: min(1360px, calc(100% - 2rem));
       margin-block: 1rem clamp(2rem, 5vw, 4rem);
@@ -64,27 +61,20 @@
       border: 1px solid #692843;
       border-radius: clamp(1rem, 3vw, 2.5rem);
     }
-    .contact-section::before { inset: auto auto -105% -44%; transform: rotate(-27deg); }
-    .contact-section::after { inset: auto -43% -100% auto; transform: rotate(142deg); }
     .contact-section .section-heading { max-width: 58rem; }
     .contact-section h2 {
       color: var(--light-pink);
       font-size: clamp(2.5rem, 1.45rem + 4.7vw, 5.25rem);
     }
     .contact-content {
-      position: relative;
       text-align: center;
       font-size: clamp(1.05rem, .95rem + .45vw, 1.25rem);
       line-height: 1.7;
-      background: #140b12;
+      background: #140b12f5;
     }
     @media (max-width: 640px) {
-      .hero::before { bottom: -47%; left: -56%; }
-      .hero::after { top: -45%; right: -57%; }
-      .projects-section::before { left: -69%; }
-      .projects-section::after { right: -69%; }
-      .contact-section::before { bottom: -42%; left: -77%; }
-      .contact-section::after { bottom: -43%; right: -77%; }
+      main::before { background-size: 145% auto; }
+      .hero, .section-heading { background-color: #08060955; }
     }
   </style>
 </head>
@@ -142,7 +132,7 @@
 
           <a
             class="button primary-button"
-            href="https://www.linkedin.com/in/angela-coreas-550088186"
+            href="https://www.linkedin.com/in/angela-ostorga-coreas-550088186/"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -151,7 +141,7 @@
 
           <a
             class="button secondary-button"
-            href="https://github.com/angelacoreas1989-boop"
+            href="https://github.com/angelacoreas1989-boop/tech-portfolio"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -745,7 +735,7 @@
 
           <a
             class="button secondary-button"
-            href="https://www.linkedin.com/in/angela-coreas-550088186"
+            href="https://www.linkedin.com/in/angela-ostorga-coreas-550088186/"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -754,7 +744,7 @@
 
           <a
             class="button secondary-button"
-            href="https://github.com/angelacoreas1989-boop"
+            href="https://github.com/angelacoreas1989-boop/tech-portfolio"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -762,6 +752,11 @@
           </a>
 
         </div>
+        <div class="email-address">
+          <span id="contact-email-address">acorea3@wgu.edu</span>
+          <button class="button" id="copy-contact-email" type="button">Copy Email</button>
+        </div>
+        <div class="email-copy-status" id="email-copy-status" role="status"></div>
 
       </div>
 
@@ -788,5 +783,17 @@
 
   <script src="script.js"></script>
 
+  <script>
+    document.getElementById('copy-contact-email').addEventListener('click', async () => {
+      const address = document.getElementById('contact-email-address').textContent.trim();
+      const status = document.getElementById('email-copy-status');
+      try {
+        await navigator.clipboard.writeText(address);
+        status.textContent = 'Email address copied.';
+      } catch {
+        status.textContent = 'Copy this email address into your mail app: ' + address;
+      }
+    });
+  </script>
 </body>
 </html>
