@@ -32,6 +32,22 @@
       content: '';
     }
     .hero, .projects-section, .contact-section { background: transparent; }
+    .hero-content { container-type: inline-size; }
+    .hero h1 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .24em;
+      font-size: clamp(1.45rem, 10.8cqi, 6.6rem);
+      white-space: nowrap;
+    }
+    .hero-star {
+      color: var(--light-pink);
+      -webkit-text-fill-color: currentColor;
+      font-size: .53em;
+      line-height: 1;
+      letter-spacing: 0;
+    }
     .hero::before, .hero::after,
     .projects-section::before, .projects-section::after { content: none; }
     .section-heading, .about-content { text-shadow: 0 2px 12px #080609, 0 0 22px #080609; }
@@ -69,6 +85,15 @@
       color: var(--light-pink);
       font-size: clamp(2.5rem, 1.45rem + 4.7vw, 5.25rem);
     }
+    .contact-title {
+      display: grid;
+      grid-template-columns: auto minmax(0, max-content) auto;
+      align-items: center;
+      justify-content: center;
+      gap: .2em;
+    }
+    .contact-title::after { grid-column: 1 / -1; }
+    .contact-star { color: var(--hot-pink); font-size: .5em; }
     .contact-content {
       text-align: center;
       font-size: clamp(1.05rem, .95rem + .45vw, 1.25rem);
@@ -119,7 +144,9 @@
         </p>
 
         <h1>
-          ✦ Angela Coreas ✦
+          <span class="hero-star" aria-hidden="true">✦</span>
+          <span>Angela Coreas</span>
+          <span class="hero-star" aria-hidden="true">✦</span>
         </h1>
 
         <p class="hero-subtitle">
@@ -713,8 +740,10 @@
 
       <div class="section-heading">
 
-        <h2>
-          ✦ Open to Opportunities ✦
+        <h2 class="contact-title">
+          <span class="contact-star" aria-hidden="true">✦</span>
+          <span>Open to Opportunities</span>
+          <span class="contact-star" aria-hidden="true">✦</span>
         </h2>
 
       </div>
