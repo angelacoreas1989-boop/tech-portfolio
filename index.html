@@ -52,6 +52,7 @@
       font-size: 1rem;
       overflow-wrap: anywhere;
     }
+    .email-address a { color: var(--light-pink); text-underline-offset: .2em; }
     .email-address button { background: #27101c; cursor: pointer; }
     .email-copy-status { min-height: 1.5em; margin-top: .3rem; font-size: .9rem; }
     .contact-section {
@@ -753,8 +754,14 @@
 
         </div>
         <div class="email-address">
-          <span id="contact-email-address">acorea3@wgu.edu</span>
-          <button class="button" id="copy-contact-email" type="button">Copy Email</button>
+          <span>WGU email</span>
+          <a id="wgu-email-address" href="mailto:acorea3@wgu.edu">acorea3@wgu.edu</a>
+          <button class="button" type="button" data-copy-email="wgu-email-address">Copy WGU email</button>
+        </div>
+        <div class="email-address">
+          <span>Personal email</span>
+          <a id="personal-email-address" href="mailto:ostorga.angelac@gmail.com">ostorga.angelac@gmail.com</a>
+          <button class="button" type="button" data-copy-email="personal-email-address">Copy personal email</button>
         </div>
         <div class="email-copy-status" id="email-copy-status" role="status"></div>
 
@@ -784,8 +791,11 @@
   <script src="script.js"></script>
 
   <script>
-    document.getElementById('copy-contact-email').addEventListener('click', async () => {
-      const address = document.getElementById('contact-email-address').textContent.trim();
+    document.querySelector('.contact-content').addEventListener('click', async (event) => {
+      const button = event.target.closest('[data-copy-email]');
+      if (!button) return;
+
+      const address = document.getElementById(button.dataset.copyEmail).textContent.trim();
       const status = document.getElementById('email-copy-status');
       try {
         await navigator.clipboard.writeText(address);
